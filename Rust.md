@@ -6,3 +6,17 @@ fn main() {
     println!("{:p}", &x); // Note the {:p} placeholder.
 }
 ```
+### Borrowing (functions) 
+```rust
+fn println_with_suffix(word: String) {
+    println("{} the best!", word);
+}
+
+fn main() {
+    let name = String::from("Boots");
+
+    println_with_suffix(name);
+
+    println("{}", name); // Compiler error: name is no longer valid here.
+}
+```
