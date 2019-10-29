@@ -6,7 +6,8 @@ fn main() {
     println!("{:p}", &x); // Note the {:p} placeholder.
 }
 ```
-### Borrowing (functions) 
+### Borrowing (functions)
+Reference: https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#ownership-and-functions
 ```rust
 fn println_with_suffix(word: String) {
     println("{} the best!", word);
