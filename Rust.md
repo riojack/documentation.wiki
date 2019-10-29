@@ -33,6 +33,6 @@ fn main() {
 
     println_with_suffix(&name);
 
-    println!("{}", name);
+    println!("{}", name);  // name is available because it is referenced; ownership is not transferred.
 }
 ```
