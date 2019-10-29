@@ -1,0 +1,1 @@
+Collection of snippets from various languages.
