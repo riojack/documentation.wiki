@@ -10,7 +10,7 @@ fn main() {
 Reference: https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#ownership-and-functions
 ```rust
 fn println_with_suffix(word: String) {
-    println("{} the best!", word);
+    println!("{} the best!", word);
 }
 
 fn main() {
@@ -18,6 +18,21 @@ fn main() {
 
     println_with_suffix(name);
 
-    println("{}", name); // Compiler error: name is no longer valid here.
+    println!("{}", name); // Compiler error: name is no longer valid here.
+}
+```
+### Referencing (as the opposite of borrowing)
+Reference: https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html#references-and-borrowing
+```rust
+fn println_with_suffix(word: &String) {
+    println!("{} the best!", word);
+}
+
+fn main() {
+    let name = String::from("Boots");
+
+    println_with_suffix(&name);
+
+    println!("{}", name);
 }
 ```
