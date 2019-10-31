@@ -46,7 +46,7 @@ type Foo = (u8, i64);
 let mut mapples = HashMap::<String, Foo>::new();
 
 for (_, t) in (0..10).enumerate() {
-    &mapples.insert(format!("blah {}", t), (b'a', t));
+    mapples.insert(format!("blah {}", t), (b'a', t));
 }
 
 for (_, thing) in mapples.iter_mut() {
