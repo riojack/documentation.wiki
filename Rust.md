@@ -37,3 +37,25 @@ fn main() {
                            // ownership is not transferred.
 }
 ```
+### Borrowing and mutating in the context of loops
+```rust
+use std::collections::HashMap;
+
+type Foo = (Box<u8>, Box<i64>);
+
+let mut mapples = HashMap::<String, Foo>::new();
+
+for (_, t) in (0..10).enumerate() {
+    &mapples.insert(format!("blah {}", t), (Box::from(b'a'), Box::from(t)));
+}
+
+for (_, thing) in mapples.iter_mut() {
+    let (_, count) = thing;
+    let x: i64 = **count;
+    let b = x + 1;
+     *count = Box::from(b);
+}
+
+println!("{}", mapples.len());
+
+```
