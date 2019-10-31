@@ -41,21 +41,19 @@ fn main() {
 ```rust
 use std::collections::HashMap;
 
-type Foo = (Box<u8>, Box<i64>);
+type Foo = (u8, i64);
 
 let mut mapples = HashMap::<String, Foo>::new();
 
 for (_, t) in (0..10).enumerate() {
-    &mapples.insert(format!("blah {}", t), (Box::from(b'a'), Box::from(t)));
+    &mapples.insert(format!("blah {}", t), (b'a', t));
 }
 
 for (_, thing) in mapples.iter_mut() {
     let (_, count) = thing;
-    let x: i64 = **count;
-    let b = x + 1;
-     *count = Box::from(b);
+    let x: i64 = *count;
+    *count = x + 1;
 }
 
 println!("{}", mapples.len());
-
 ```
